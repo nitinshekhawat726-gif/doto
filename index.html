@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doto | Ultra 3D Secure Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="gatekeeper" class="view-panel">
+        <div class="glass-container">
+            <div class="logo">DOTO</div>
+            <div id="action-choice">
+                <button id="nav-create-btn" class="glass-btn primary">CREATE ROOM</button>
+                <div class="divider">SECURE CONNECTION</div>
+                <button id="nav-join-btn" class="glass-btn secondary">JOIN SESSION</button>
+            </div>
+
+            <div id="join-form" class="hidden">
+                <input type="text" id="teamcode-input" placeholder="ENTER ACCESS CODE" class="glass-input">
+                <button id="confirm-join-btn" class="glass-btn primary">AUTHORIZE</button>
+                <button id="back-btn" class="text-link">← TERMINAL BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="room-setup" class="view-panel hidden">
+        <div class="setup-card">
+            <div class="setup-header">
+                <div class="setup-icon animate-float">⚙️</div>
+                <h2>CONFIGURATION</h2>
+                <p>Personalize your ephemeral workspace</p>
+            </div>
+            <div class="setup-body">
+                <div class="input-group">
+                    <label>GROUP IDENTITY</label>
+                    <input type="text" id="setup-name" class="orange-input" placeholder="e.g. Secret Project">
+                </div>
+                <div class="input-group">
+                    <label>ROOM LOGO (EMOJI)</label>
+                    <input type="text" id="setup-logo" class="orange-input" placeholder="🔥">
+                </div>
+                <div class="input-group">
+                    <label>SECURITY ACCESS KEY</label>
+                    <div class="orange-code-box">
+                        <span id="generated-code">------</span>
+                        <button id="regen-btn" class="regen-icon">🔄</button>
+                    </div>
+                </div>
+                <button id="launch-room-btn" class="btn-orange-3d">INITIALIZE ROOM</button>
+                <button id="back-to-gate" class="text-link">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-room" class="app-container hidden">
+        <aside class="sidebar-3d">
+            <div class="sidebar-header">
+                <div class="avatar-glow" id="display-logo">💬</div>
+                <div class="sidebar-meta">
+                    <span id="display-name" class="room-title">VCV</span>
+                    <span class="status-dot">ACTIVE</span>
+                </div>
+            </div>
+            <nav class="channel-list">
+                <div class="channel-item active"># MAIN_CORE</div>
+                <div class="channel-item"># MEDIA_VAULT</div>
+            </nav>
+        </aside>
+
+        <main class="chat-main">
+            <header class="chat-top-bar">
+                <div class="header-info">
+                    <h3 id="display-name-header">GROUP_ALPHA</h3>
+                    <p>End-to-end Encrypted</p>
+                </div>
+                <div class="header-actions">
+                    <div class="teamcode-badge">
+                        <span class="badge-label">ACCESS_CODE</span>
+                        <span id="active-code-display" class="badge-value">DOTO-6691</span>
+                    </div>
+                    <div class="control-icons">🔍 📞 ⋮</div>
+                </div>
+            </header>
+
+            <section id="chat-messages" class="chat-viewport">
+                <div class="bubble received">System: Connection stabilized. Pattern recognition active.</div>
+            </section>
+
+            <footer class="chat-footer-reimagined">
+                <div class="input-container-3d">
+                    <button class="footer-icon-btn" title="Attach file">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                    </button>
+                    <input type="text" id="msg-input" placeholder="Write a message..." autocomplete="off">
+                    <button class="footer-icon-btn" title="Emojis">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                    </button>
+                </div>
+                <button id="send-btn" class="action-orb-btn">
+                    <svg id="action-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
